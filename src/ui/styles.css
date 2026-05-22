@@ -1,0 +1,155 @@
+/* Infinite World HUD styles. Keep simple and dark. */
+:root {
+  --hud-bg: rgba(0, 0, 0, 0.45);
+  --hud-fg: rgba(255, 255, 255, 0.92);
+  --hud-fg-dim: rgba(255, 255, 255, 0.6);
+  --hud-accent: #9be7ff;
+  --hud-border: rgba(255, 255, 255, 0.12);
+}
+
+.iw-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  color: var(--hud-fg);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  user-select: none;
+  transition: opacity 280ms ease;
+}
+
+.iw-hud[data-hidden='true'] {
+  opacity: 0.05;
+}
+
+.iw-hud__top,
+.iw-hud__bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.iw-hud__top {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+}
+
+.iw-hud__bottom {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+}
+
+.iw-hud__scene {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.iw-hud__depth {
+  color: var(--hud-fg-dim);
+  margin-left: 8px;
+}
+
+.iw-hud__seed {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--hud-fg-dim);
+}
+
+.iw-hud__metric {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--hud-fg-dim);
+}
+
+.iw-btn {
+  pointer-events: auto;
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-border);
+  color: var(--hud-fg);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.iw-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.iw-btn:active {
+  background: rgba(255, 255, 255, 0.16);
+}
+.iw-btn--accent {
+  border-color: var(--hud-accent);
+  color: var(--hud-accent);
+}
+
+.iw-dialog__backdrop {
+  pointer-events: auto;
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.iw-dialog {
+  background: #111;
+  border: 1px solid var(--hud-border);
+  border-radius: 10px;
+  padding: 20px;
+  width: min(520px, 90vw);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.iw-dialog h2 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.iw-dialog__url {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hud-border);
+  border-radius: 6px;
+  color: var(--hud-fg);
+  padding: 10px;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  margin-bottom: 12px;
+  resize: none;
+}
+.iw-dialog__row {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.iw-perf {
+  position: absolute;
+  top: 56px;
+  right: 16px;
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--hud-fg-dim);
+  pointer-events: auto;
+  min-width: 160px;
+}
+.iw-perf__row {
+  display: flex;
+  justify-content: space-between;
+}
+.iw-perf__row > b {
+  color: var(--hud-fg);
+  font-weight: 500;
+}
